@@ -1,0 +1,10 @@
+# 广州工会重写规则(远程资源, 引用资源-重写用)
+# 用法: 在 QX 引用资源-重写里加这个文件的链接, 勾选启用
+# 作用: 抓 App-Auth(活动页/商城版)+Cookie, 和微信登录 Token, 存到 $prefs 给兑换/做任务脚本用
+# 两个抓取用同一个脚本 gzgh-catch.js, 按请求地址分流
+[rewrite_local]
+^https://zh\.gzgh\.org\.cn/szqy/appnew/ticket/sz/memberInfoByTicket url script-response-body https://raw.githubusercontent.com/feng89david/qx-scripts/main/gzgh-catch.js
+^https://zh\.gzgh\.org\.cn/szgh/appnew/v2/wx-login url script-response-body https://raw.githubusercontent.com/feng89david/qx-scripts/main/gzgh-catch.js
+
+[mitm]
+hostname = zh.gzgh.org.cn
