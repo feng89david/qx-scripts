@@ -1,8 +1,10 @@
 # 中山工会重写规则(远程资源, 引用资源-重写用)
 # 用法: 在 QX 引用资源-重写里加这个文件的链接, 勾选启用
-# 作用: 进积分商城时抓 goods/page 请求的 sign, 存起来给查库存脚本用
+# 作用: 登录时抓 Token, 进积分商城时抓 goods/page 请求的 sign, 存起来给做任务/查库存脚本用
+# 两个抓取用同一个脚本 zsgh-catch.js, 按请求地址分流
 [rewrite_local]
-^https://zhgh\.zszgh\.com/api/member-mall/mall/goods/page url script-request-header https://raw.githubusercontent.com/feng89david/qx-scripts/main/zsgh-sign.js
+^https://zhgh\.zszgh\.com/api/base/weixinUser/loginByOpenId url script-response-body https://raw.githubusercontent.com/feng89david/qx-scripts/main/zsgh-catch.js
+^https://zhgh\.zszgh\.com/api/member-mall/mall/goods/page url script-request-header https://raw.githubusercontent.com/feng89david/qx-scripts/main/zsgh-catch.js
 
 [mitm]
 hostname = zhgh.zszgh.com
