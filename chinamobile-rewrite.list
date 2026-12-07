@@ -1,0 +1,2 @@
+# 中国移动签到：抓 qwhdhub 请求里的 Cookie（含 QWHD_SESSION_TOKEN）
+^https?://wx\.10086\.cn/qwhdhub/ url script-request-header https://raw.githubusercontent.com/feng89david/qx-scripts/main/chinamobile_signin.js
