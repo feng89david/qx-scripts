@@ -1,0 +1,2 @@
+# 捕获 autoLogin 登录返回的 r-token
+^https://client\.app\.coc\.10086\.cn/biz-orange/LN/uamrandcodelogin/autoLogin url script-response-header https://raw.githubusercontent.com/feng89david/qx-scripts/main/cmcc_get_token.js
