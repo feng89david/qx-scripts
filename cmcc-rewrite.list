@@ -1,2 +1,2 @@
 # 捕获中国移动 APP 响应头里的 r-token（几乎每个接口都带，轮换更新）
-^https://client\.app\.coc\.10086\.cn/ url script-response-header https://raw.githubusercontent.com/feng89david/qx-scripts/main/cmcc_get_token.js
+^https://client\.app\.coc\.10086\.cn/ url script-response-header https://cdn.jsdelivr.net/gh/feng89david/qx-scripts@main/cmcc_get_token.js
