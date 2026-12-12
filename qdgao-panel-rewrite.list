@@ -1,0 +1,7 @@
+# 西海岸工惠 UnionId 抓取(远程资源, 引用资源-重写用)
+# 用法: 在 QX 引用资源-重写里加这个文件的链接, 勾选启用, 打开一次小程序即可
+[rewrite_local]
+^https://www\.qdgaoshanyun\.com url script-request-body https://raw.githubusercontent.com/feng89david/qx-scripts/main/qdgao-panel.js
+
+[mitm]
+hostname = www.qdgaoshanyun.com
