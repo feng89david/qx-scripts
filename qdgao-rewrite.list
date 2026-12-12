@@ -2,7 +2,7 @@
 # 用法: 在 QX 引用资源-重写里加这个文件的链接, 勾选启用
 # 作用: 记录 www.qdgaoshanyun.com:9012 的请求/响应到脚本日志并通知, 只记录不改写
 [rewrite_local]
-^https://www\.qdgaoshanyun\.com url script-response-body https://raw.githubusercontent.com/feng89david/qx-scripts/main/qdgao.logger.js
+^https://www\.qdgaoshanyun\.com url script-response-body https://raw.githubusercontent.com/feng89david/qx-scripts/40937d7f5bf6b585db9b75a1e6267e8e03267916/qdgao.logger.js
 
 [mitm]
 hostname = www.qdgaoshanyun.com
