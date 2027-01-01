@@ -1,11 +1,11 @@
-// 安徽皖工会抽奖「大事记抽奖」Quantumult X 版，双模式：重写抓 CK，定时每天12:01自动抽奖
+// 安徽皖工会抽奖「工送暖冬」Quantumult X 版，双模式：重写抓 CK，定时每天12:01自动抽奖
 // [mitm]
 // hostname = wgh-gonghui.shangbanzugroup.com
 // [rewrite_local]
 // ^https://wgh-gonghui\.shangbanzugroup\.com/front/v1/ url script-request-header https://raw.githubusercontent.com/feng89david/qx-scripts/main/wgh-qx.js
 // [task_local]
 // 1 12 * * * https://raw.githubusercontent.com/feng89david/qx-scripts/main/wgh-qx.js, tag=安徽工会抽奖, enabled=true
-var BASE="https://wgh-gonghui.shangbanzugroup.com/front/v1", LOTTERY_ID=114;
+var BASE="https://wgh-gonghui.shangbanzugroup.com/front/v1", LOTTERY_ID=103;
 function log(s){console.log("[工会抽奖] "+s);}
 function notify(t,b){log(t+" "+b);$notify("工会抽奖",t,b);}
 function req(method,path,body,st){
