@@ -1,0 +1,4 @@
+# 疗休养云观 CK 抓取（只抓 CK，任务在 task_local）
+hostname = m.qianggonghui.com
+
+^https://m\.qianggonghui\.com/(mgh-activity-platform|gateway)/ url script-request-header https://raw.githubusercontent.com/feng89david/qx-scripts/main/qgh-qx.js
