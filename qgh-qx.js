@@ -1,3 +1,5 @@
+// qx_run_records_hook_v1: 通知时把今日运行记录写进本机 qx_run_records（只记标题/副标题/正文/时间，不记请求头/Cookie；重写抓CK时不记）
+(function(){try{if(typeof $notify!=="function"||$notify.__qxRunHook)return;var _origNotify=$notify;var _sid="qgh-qx";var _wrapped=function(title,subtitle,body){try{if(typeof $request==="undefined"){var _now=new Date();var _pad=function(n){return (n<10?"0":"")+n;};var _date=_now.getFullYear()+"-"+_pad(_now.getMonth()+1)+"-"+_pad(_now.getDate());var _all={};try{_all=JSON.parse($prefs.valueForKey("qx_run_records")||"{}");}catch(e){_all={};}if(!_all||typeof _all!=="object")_all={};_all[_sid]={scriptId:_sid,date:_date,time:_now.toISOString(),title:String(title||""),subtitle:String(subtitle||""),body:String(body||"").slice(0,3000)};$prefs.setValueForKey(JSON.stringify(_all),"qx_run_records");}}catch(e){}return _origNotify(title,subtitle,body);};_wrapped.__qxRunHook=true;$notify=_wrapped;}catch(e){}})();
 // 疗休养·线上云观（云端疗休养 百院入云端）Quantumult X 版，双模式：重写抓 CK，定时每天10:05自动做任务+抽奖
 // 任务：看视频(每天6分,每视频2分,看20秒) + 分享(每天4分,每视频1分,延迟10秒到账) + 点赞 + 积分抽奖(1分/次,京东E卡,火爆自动重试)
 // [mitm]

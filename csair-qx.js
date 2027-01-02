@@ -1,3 +1,5 @@
+// qx_run_records_hook_v1: 通知时把今日运行记录写进本机 qx_run_records（只记标题/副标题/正文/时间，不记请求头/Cookie；重写抓CK时不记）
+(function(){try{if(typeof $notify!=="function"||$notify.__qxRunHook)return;var _origNotify=$notify;var _sid="csair-qx";var _wrapped=function(title,subtitle,body){try{if(typeof $request==="undefined"){var _now=new Date();var _pad=function(n){return (n<10?"0":"")+n;};var _date=_now.getFullYear()+"-"+_pad(_now.getMonth()+1)+"-"+_pad(_now.getDate());var _all={};try{_all=JSON.parse($prefs.valueForKey("qx_run_records")||"{}");}catch(e){_all={};}if(!_all||typeof _all!=="object")_all={};_all[_sid]={scriptId:_sid,date:_date,time:_now.toISOString(),title:String(title||""),subtitle:String(subtitle||""),body:String(body||"").slice(0,3000)};$prefs.setValueForKey(JSON.stringify(_all),"qx_run_records");}}catch(e){}return _origNotify(title,subtitle,body);};_wrapped.__qxRunHook=true;$notify=_wrapped;}catch(e){}})();
 // 南航签到 Quantumult X 版
 // 双模式：rewrite 抓 Cookie 存本地 csair_data；定时/手动运行签到
 if (typeof $httpClient === "undefined") {
